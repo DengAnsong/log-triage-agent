@@ -10,7 +10,10 @@ import time
 from pathlib import Path
 
 from .client import LLMClient
+from .console import TOOL_ICONS, soften_stdout
 from .tools import TOOL_SPECS, ToolBox
+
+soften_stdout()
 
 SYSTEM_PROMPT = """你是日志排障助手。用户会给你一段故障现象，你要通过查日志定位根因。
 
@@ -166,7 +169,7 @@ class Agent:
             "ts": time.strftime("%H:%M:%S"),
         }
         self.trace.append(entry)
-        arrow = {"search_logs": "🔍", "read_log": "📄", "search_knowledge": "📚"}.get(name, "✅")
+        arrow = TOOL_ICONS.get(name, TOOL_ICONS.get("submit_diagnosis", "*"))
         arg_text = ", ".join(f"{k}={v}" for k, v in args.items())
         self._log(f"  {step:>2}. {arrow} {name}({arg_text})")
         first = (result.splitlines() or [""])[0]

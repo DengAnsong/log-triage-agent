@@ -17,8 +17,11 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
 from agent.client import LLMClient, LLMError  # noqa: E402
+from agent.console import soften_stdout  # noqa: E402
 from agent.loop import Agent  # noqa: E402
 from agent.tools import ToolBox  # noqa: E402
+
+soften_stdout()
 
 
 def load_dotenv(path: Path) -> None:

@@ -50,16 +50,33 @@
 
 ## 快速开始
 
+> **Windows 注意**：如果你的 `python` 指向 Python 2.7（`python --version` 显示 2.7.x），
+> 会报 `SyntaxError: Non-ASCII character ... no encoding declared`。
+> 这不是代码问题，是 Python 2 的 PEP 263 报错——请用下面的虚拟环境方式，或 `py -3`。
+
 ```bash
+# 0. 建虚拟环境（推荐，一次性的）
+py -3 -m venv .venv
+.venv\Scripts\activate          # macOS/Linux: source .venv/bin/activate
+
 # 1. 装依赖（只有 httpx）
 pip install -r requirements.txt
 
 # 2. 配 key（复制模板后填自己的）
-copy .env.example .env      # macOS/Linux: cp .env.example .env
+copy .env.example .env          # macOS/Linux: cp .env.example .env
 
 # 3. 跑一题
 python run.py "上午十点之后下单一直 502，页面提示服务不可用"
 ```
+
+不想激活虚拟环境也可以直接用解释器：
+
+```powershell
+py -3 run.py "下单一直 502"
+# 或
+.\.venv\Scripts\python.exe run.py "下单一直 502"
+```
+
 
 输出示例：
 
@@ -169,6 +186,32 @@ log-triage-agent/
 - **Day 1**：把 `loop.py` 跑通，随便问一句，能看到它调工具、拿到结论。
 - **Day 2**：跑 `python eval/run_eval.py`，看它错在哪。错的那几条，去改 prompt 或工具描述，别改代码逻辑。
 - **Day 3**：量一次基线 → 改一处 → 再量，把两次数字写进 README。
+
+---
+
+## 常见问题
+
+**`SyntaxError: Non-ASCII character '\xe6' in file ... but no encoding declared`**
+
+你用的是 Python 2（PEP 263 才需要声明编码）。本项目要求 Python 3.10+：
+
+```powershell
+python --version        # 如果是 2.7.x，就是它
+py -3 run.py "..."      # 用 Python 3 跑
+```
+
+**输出里出现 `?` 或方块**
+
+程序会自动降级：终端编码不支持 emoji 时，`🔍` 会变成 `[search]` 这样的纯文本标记，
+不会报错中断。如果中文本身乱码，执行 `chcp 65001` 切到 UTF-8 再跑。
+
+**`KeyError: 'choices'` 或 `HTTP 401`**
+
+key 无效或余额不足。先用 `curl` 验证一次：
+
+```bash
+curl https://api.deepseek.com/models -H "Authorization: Bearer $env:LLM_API_KEY"
+```
 
 ---
 

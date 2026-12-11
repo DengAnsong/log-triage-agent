@@ -22,9 +22,12 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from agent.client import LLMClient  # noqa: E402
+from agent.console import soften_stdout  # noqa: E402
 from agent.loop import Agent  # noqa: E402
 from agent.tools import ToolBox  # noqa: E402
 from run import load_dotenv  # noqa: E402
+
+soften_stdout()
 
 CASES = ROOT / "eval" / "cases.jsonl"
 
