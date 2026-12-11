@@ -1,0 +1,40 @@
+2026-12-01 09:57:12.418 INFO  [http-nio-8080-exec-3] c.e.order.OrderController - createOrder userId=100238 amount=199.00
+2026-12-01 09:57:12.503 INFO  [http-nio-8080-exec-3] c.e.order.OrderService - order created no=SO20261201001 cost=6ms
+2026-12-01 09:58:41.201 INFO  [http-nio-8080-exec-7] c.e.order.OrderController - createOrder userId=100411 amount=88.50
+2026-12-01 09:58:41.288 INFO  [http-nio-8080-exec-7] c.e.order.OrderService - order created no=SO20261201002 cost=7ms
+2026-12-01 10:01:33.902 INFO  [http-nio-8080-exec-2] c.e.order.OrderQueryService - listOrders userId=100411 page=1 size=10 cost=14ms
+2026-12-01 10:03:10.774 INFO  [http-nio-8080-exec-5] c.e.order.OrderController - createOrder userId=100238 amount=1299.00
+2026-12-01 10:03:10.868 INFO  [http-nio-8080-exec-5] c.e.order.OrderService - order created no=SO20261201003 cost=9ms
+2026-12-01 10:04:58.001 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.TomcatWebServer - Stopping service [Tomcat]
+2026-12-01 10:04:58.002 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.TomcatWebServer - Commencing graceful shutdown. Waiting for active requests to complete
+2026-12-01 10:04:58.104 INFO  [SpringApplicationShutdownHook] o.s.b.w.e.tomcat.TomcatWebServer - Graceful shutdown complete
+2026-12-01 10:04:58.150 INFO  [SpringApplicationShutdownHook] c.e.order.OrderApplication - Application shutdown completed, exit code 0
+2026-12-01 10:06:20.312 INFO  [main] c.e.order.OrderApplication - Starting OrderApplication v2.7.1 on pod-order-3f8a
+2026-12-01 10:06:20.455 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port(s): 8080 (http)
+2026-12-01 10:06:20.511 INFO  [main] o.s.b.w.e.tomcat.TomcatWebServer - Root WebApplicationContext: initialization completed in 156 ms
+2026-12-01 10:06:31.907 WARN  [main] o.s.b.w.e.tomcat.TomcatWebServer - Port 8080 was not available. Using port 8081 instead
+2026-12-01 10:06:31.912 INFO  [main] c.e.order.OrderApplication - Started OrderApplication in 11.4 seconds (JVM running for 12.1)
+2026-12-01 10:12:03.221 WARN  [health-check] c.e.order.HealthProbe - readiness probe still failing: /actuator/health returned 404
+2026-12-01 14:18:02.334 INFO  [http-nio-8081-exec-4] c.e.order.OrderController - createOrder userId=100903 amount=56.00
+2026-12-01 14:18:02.402 INFO  [http-nio-8081-exec-4] c.e.order.OrderService - order created no=SO20261201117 cost=8ms
+2026-12-01 14:19:44.118 WARN  [http-nio-8081-exec-9] c.e.order.OrderService - payment call slow, elapsed=2840ms orderNo=SO20261201121
+2026-12-01 14:19:57.663 WARN  [http-nio-8081-exec-2] c.e.order.OrderService - payment call slow, elapsed=3105ms orderNo=SO20261201124
+2026-12-01 14:20:11.902 WARN  [hikari-pool-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=31s)
+2026-12-01 14:20:29.401 WARN  [hikari-pool-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=58s)
+2026-12-01 14:20:44.518 ERROR [http-nio-8081-exec-6] c.e.order.OrderService - createOrder failed orderNo=null
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.
+	at com.zaxxer.hikari.pool.HikariPool.createTimeoutException(HikariPool.java:696)
+	at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:197)
+	at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:112)
+	at c.e.order.OrderRepository.insert(OrderRepository.java:88)
+2026-12-01 14:20:45.002 ERROR [http-nio-8081-exec-6] c.e.order.OrderController - unhandled exception, code=500
+2026-12-01 14:20:51.774 ERROR [http-nio-8081-exec-11] c.e.order.OrderService - createOrder failed orderNo=null
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.
+2026-12-01 14:21:03.219 WARN  [hikari-pool-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Pool stats (total=20, active=20, idle=0, waiting=37)
+2026-12-01 14:21:15.881 WARN  [hikari-pool-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Pool stats (total=20, active=20, idle=0, waiting=52)
+2026-12-01 14:21:38.402 ERROR [http-nio-8081-exec-14] c.e.order.OrderService - createOrder failed orderNo=null
+java.sql.SQLTransientConnectionException: HikariPool-1 - Connection is not available, request timed out after 30000ms.
+2026-12-01 14:22:44.006 WARN  [hikari-pool-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Pool stats (total=20, active=20, idle=0, waiting=64)
+2026-12-01 14:23:02.551 INFO  [http-nio-8081-exec-3] c.e.order.OrderQueryService - listOrders userId=100903 page=1 size=10 cost=12ms
+2026-12-01 15:02:11.004 INFO  [hikari-pool-1] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Pool stats (total=20, active=3, idle=17, waiting=0)
+2026-12-01 15:02:11.005 WARN  [hikari-pool-1] c.e.order.OrderService - circuit breaker reset after manual intervention

@@ -1,0 +1,22 @@
+2026-12-01 15:58:20.118 INFO  [pay-consumer-2] c.e.pay.PaymentConsumer - consume msg id=MSG778112 order_no=SO20261201301 amount=88.00 idempotency_key=ik_301
+2026-12-01 15:58:20.402 INFO  [pay-consumer-2] c.e.pay.PaymentService - charge success order_no=SO20261201301 channel=alipay trade_no=2026120122001
+2026-12-01 16:02:41.773 INFO  [pay-consumer-1] c.e.pay.PaymentConsumer - consume msg id=MSG778145 order_no=SO20261201402 amount=45.00 idempotency_key=ik_402
+2026-12-01 16:02:42.009 INFO  [pay-consumer-1] c.e.pay.PaymentService - charge success order_no=SO20261201402 channel=wechat trade_no=4200002112
+2026-12-01 16:05:03.331 WARN  [pay-consumer-3] c.e.pay.PaymentService - upstream timeout, scheduling retry order_no=SO20261201455 attempt=1
+2026-12-01 16:05:08.550 WARN  [pay-consumer-3] c.e.pay.PaymentService - upstream timeout, scheduling retry order_no=SO20261201455 attempt=2
+2026-12-01 16:05:14.902 INFO  [pay-consumer-3] c.e.pay.PaymentService - charge success order_no=SO20261201455 channel=alipay trade_no=2026120122044
+2026-12-01 16:05:31.118 WARN  [pay-consumer-5] c.e.pay.PaymentConsumer - duplicate message delivered by broker, msg id=MSG778201 order_no=SO20261201455 redelivered=true
+2026-12-01 16:05:31.402 WARN  [pay-consumer-5] c.e.pay.PaymentService - no idempotency key on request, order_no=SO20261201455
+2026-12-01 16:05:31.889 INFO  [pay-consumer-5] c.e.pay.PaymentService - charge success order_no=SO20261201455 channel=alipay trade_no=2026120122045
+2026-12-01 16:05:44.201 WARN  [pay-consumer-7] c.e.pay.PaymentConsumer - duplicate message delivered by broker, msg id=MSG778203 order_no=SO20261201455 redelivered=true
+2026-12-01 16:05:44.510 WARN  [pay-consumer-7] c.e.pay.PaymentService - no idempotency key on request, order_no=SO20261201455
+2026-12-01 16:05:44.903 INFO  [pay-consumer-7] c.e.pay.PaymentService - charge success order_no=SO20261201455 channel=alipay trade_no=2026120122046
+2026-12-01 16:06:02.114 ERROR [biz-monitor] c.e.pay.ReconcileJob - same order charged 3 times, order_no=SO20261201455 trade_nos=[2026120122044, 2026120122045, 2026120122046]
+2026-12-01 16:06:02.118 ERROR [biz-monitor] c.e.pay.ReconcileJob - amount mismatch detected, expect=45.00 actual=135.00
+2026-12-01 16:07:30.772 WARN  [pay-consumer-1] c.e.pay.PaymentConsumer - duplicate message delivered by broker, msg id=MSG778210 order_no=SO20261201461 redelivered=true
+2026-12-01 16:07:31.004 WARN  [pay-consumer-1] c.e.pay.PaymentService - no idempotency key on request, order_no=SO20261201461
+2026-12-01 16:09:22.335 INFO  [pay-consumer-2] c.e.pay.PaymentConsumer - consume msg id=MSG778240 order_no=SO20261201470 amount=120.00 idempotency_key=ik_470
+2026-12-01 16:09:22.601 INFO  [pay-consumer-2] c.e.pay.PaymentService - charge success order_no=SO20261201470 channel=wechat trade_no=4200002155
+2026-12-01 16:10:05.889 INFO  [pay-consumer-4] c.e.pay.PaymentConsumer - consume msg id=MSG778255 order_no=SO20261201472 amount=66.00 idempotency_key=ik_472
+2026-12-01 16:10:06.102 INFO  [pay-consumer-4] c.e.pay.PaymentService - charge success order_no=SO20261201472 channel=alipay trade_no=2026120122071
+2026-12-01 17:00:00.001 INFO  [metrics-report] c.e.pay.MetricsReporter - daily summary: success=1421 duplicate_suspected=17 idempotency_missing=17

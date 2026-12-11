@@ -1,0 +1,22 @@
+2026-12-01 10:58:12.004 INFO  [worker-a2] c.e.job.TaskRunner - JOB9002 finished cost=2586ms heap_used=612MB
+2026-12-01 10:59:44.118 INFO  [worker-a2] c.e.job.TaskRunner - JOB9003 started type=export_report rows_expected=1200000
+2026-12-01 11:00:02.331 WARN  [worker-a2] c.e.job.ExportTask - accumulating result set in memory, rows_loaded=380000 heap_used=1.42GB
+2026-12-01 11:00:06.882 WARN  [worker-a2] c.e.job.ExportTask - accumulating result set in memory, rows_loaded=760000 heap_used=1.71GB
+2026-12-01 11:00:10.004 WARN  [GC] - [GC (Allocation Failure) 2.184s][Eden: 512.0M->0.0M][Heap: 1.82G->1.79G(1.90G)]
+2026-12-01 11:00:11.221 WARN  [GC] - [Full GC (Ergonomics) 3.902s][Heap: 1.88G->1.86G(1.90G)]
+2026-12-01 11:00:12.004 ERROR [worker-a2] c.e.job.ExportTask - java.lang.OutOfMemoryError: Java heap space
+java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at c.e.job.ExportTask.loadRows(ExportTask.java:214)
+	at c.e.job.ExportTask.run(ExportTask.java:96)
+2026-12-01 11:00:12.010 ERROR [worker-a2] o.s.b.w.e.tomcat.TomcatWebServer - Servlet.service() for servlet [dispatcherServlet] threw exception
+2026-12-01 11:00:13.442 WARN  [GC] - [Full GC (Allocation Failure) 4.118s][Heap: 1.90G->1.89G(1.90G)]
+2026-12-01 11:00:14.771 WARN  [worker-a2] c.e.job.WorkerDaemon - heartbeat skipped, worker thread blocked by GC overhead
+2026-12-01 11:00:19.004 ERROR [worker-a2] c.e.job.WorkerDaemon - GC overhead limit exceeded, worker cannot serve requests
+java.lang.OutOfMemoryError: GC overhead limit exceeded
+2026-12-01 11:00:26.118 INFO  [worker-a2] c.e.job.HeapDump - heap dump written to /var/jobs/heapdump-a2-20261201-110026.hprof (1.9GB)
+2026-12-01 11:00:41.902 WARN  [health] kubelet - container worker-a2 liveness probe failed (timeout), restart count=1
+2026-12-01 11:00:52.334 INFO  [kubelet] - Killing container id=docker://a2f31c... reason=OOMKilled exit_code=137
+2026-12-01 11:01:45.118 INFO  [worker-a2:new] c.e.job.WorkerDaemon - worker started, jvm -Xmx2g
+2026-12-01 11:01:45.220 INFO  [worker-a2:new] c.e.job.WorkerRegistry - registering worker-a2 to scheduler
+2026-12-01 12:14:55.900 INFO  [worker-a2] c.e.job.WorkerDaemon - heartbeat sent (recovered after manual restart by ops)

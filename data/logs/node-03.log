@@ -1,0 +1,11 @@
+2026-12-01 01:58:02.118 INFO  [node-03] kernel - systemd-journald flushed 128MB
+2026-12-01 02:10:44.771 WARN  [node-03] kernel - EXT4-fs warning (device nvme0n1p2): ext4_dx_add_entry: Directory index full
+2026-12-01 02:11:02.004 ERROR [node-03] app-server - write failed: No space left on device (errno 28), path=/data/app/logs/app.log
+2026-12-01 02:11:02.118 ERROR [node-03] app-server - failed to persist request body, request_id=9f31a2
+2026-12-01 02:11:05.331 WARN  [node-03] logrotate - error: failed to rotate /data/app/logs/app.log: No space left on device
+2026-12-01 02:11:30.552 ERROR [node-03] kubelet - DiskPressure condition detected, evicting pod app-server-7c9d
+2026-12-01 02:12:01.004 WARN  [node-03] kernel - device nvme0n1p2 usage 100%, inodes usage 98%
+2026-12-01 02:12:15.118 INFO  [node-03] ops - cleanup job started: removing /data/app/logs/*.gz older than 7d
+2026-12-01 02:13:40.220 INFO  [node-03] ops - freed 18.4GB, usage now 71%
+2026-12-01 02:14:02.004 INFO  [node-03] kubelet - DiskPressure condition cleared
+2026-12-01 02:14:30.331 INFO  [node-03] app-server - service restarted, log write ok

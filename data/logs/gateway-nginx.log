@@ -1,0 +1,32 @@
+2026-12-01T09:58:02+08:00 [info] 172.20.14.88 "GET /api/product/list?page=1 HTTP/1.1" 200 1.204
+2026-12-01T09:58:31+08:00 [info] 172.20.14.91 "GET /api/product/detail?id=8812 HTTP/1.1" 200 0.088
+2026-12-01T09:59:04+08:00 [info] 172.20.14.72 "POST /api/cart/add HTTP/1.1" 200 0.156
+2026-12-01T10:02:18+08:00 [info] 172.20.14.55 "GET /api/product/search?kw=shoe HTTP/1.1" 200 0.431
+2026-12-01T10:04:59+08:00 [info] 172.20.14.88 "GET /api/order/list?page=1 HTTP/1.1" 200 0.212
+2026-12-01T10:05:11+08:00 [warn] 10231#0: *7781 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.88, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:05:12+08:00 [error] 10231#0: *7781 upstream prematurely closed connection while reading response header from upstream, client: 172.20.14.88, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:05:15+08:00 [warn] 10231#0: *7783 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.91, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:05:19+08:00 [warn] 10231#0: *7786 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.15.13, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:05:23+08:00 [warn] 10231#0: *7790 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.55, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:05:31+08:00 [warn] 10231#0: *7795 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.88, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:05:44+08:00 [warn] 10231#0: *7801 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.91, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:05:52+08:00 [info] 172.20.14.72 "GET /api/order/list?page=1 HTTP/1.1" 200 0.198
+2026-12-01T10:06:01+08:00 [warn] 10231#0: *7812 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.15.13, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:06:13+08:00 [error] 10231#0: *7815 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.55, server: api.example.com, request: "GET /api/order/detail?no=SO20261201008 HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/detail?no=SO20261201008", host: "api.example.com"
+2026-12-01T10:06:20+08:00 [info] 172.20.14.91 "GET /api/product/list?page=2 HTTP/1.1" 200 0.876
+2026-12-01T10:06:29+08:00 [warn] 10231#0: *7821 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.88, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:06:41+08:00 [warn] 10231#0: *7826 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.91, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:06:52+08:00 [info] 172.20.15.13 "GET /api/order/list?page=1 HTTP/1.1" 200 0.203
+2026-12-01T10:07:03+08:00 [warn] 10231#0: *7833 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.55, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:07:14+08:00 [warn] 10231#0: *7839 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.88, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:07:26+08:00 [info] 172.20.14.72 "GET /api/product/detail?id=9121 HTTP/1.1" 200 0.094
+2026-12-01T10:07:38+08:00 [warn] 10231#0: *7845 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.91, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:07:51+08:00 [warn] 10231#0: *7851 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.15.13, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:08:02+08:00 [info] 172.20.14.88 "GET /api/cart/list HTTP/1.1" 200 0.118
+2026-12-01T10:08:15+08:00 [warn] 10231#0: *7858 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.55, server: api.example.com, request: "GET /api/user/profile HTTP/1.1", upstream: "http://10.0.3.21:8080/api/user/profile", host: "api.example.com"
+2026-12-01T10:09:31+08:00 [warn] 10231#0: *7901 connect() failed (111: Connection refused) while connecting to upstream, client: 172.20.14.91, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://10.0.3.21:8080/api/order/create", host: "api.example.com"
+2026-12-01T10:11:02+08:00 [info] 172.20.14.72 "GET /api/product/list?page=3 HTTP/1.1" 200 0.912
+2026-12-01T10:12:40+08:00 [notice] 10231#0: health check: upstream 10.0.3.21:8080 is DOWN (3 consecutive failures)
+2026-12-01T10:13:05+08:00 [info] 172.20.14.88 "GET /api/order/list?page=2 HTTP/1.1" 200 0.221
+2026-12-01T10:14:22+08:00 [warn] 10231#0: *8012 no live upstreams while connecting to upstream, client: 172.20.14.55, server: api.example.com, request: "POST /api/order/create HTTP/1.1", upstream: "http://backend_pool/api/order/create", host: "api.example.com"
+2026-12-01T10:15:40+08:00 [info] 172.20.14.91 "GET /api/product/detail?id=8877 HTTP/1.1" 200 0.101

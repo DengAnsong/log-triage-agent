@@ -1,0 +1,56 @@
+{
+  "version": "1",
+  "description": "故障归因分类体系。Agent 必须从这些 code 中选一个，不允许自造。",
+  "codes": {
+    "GATEWAY_UPSTREAM_DOWN": {
+      "label": "网关上游不可用",
+      "desc": "网关连不上后端（进程退出、端口错误、健康检查摘除），表现为 502 / Connection refused / no live upstreams。",
+      "evidence": "connect() failed (111: Connection refused)、upstream is DOWN、no live upstreams、Application shutdown"
+    },
+    "CODE_REGRESSION": {
+      "label": "代码逻辑回归",
+      "desc": "链路无异常，但业务结果与预期不符（金额、状态、字段）。",
+      "evidence": "返回值与预期不一致、断言失败、无异常堆栈"
+    },
+    "CONN_POOL_EXHAUSTED": {
+      "label": "应用连接池耗尽",
+      "desc": "应用侧数据库连接池被占满，请求排队直到超时。",
+      "evidence": "HikariPool Connection is not available、request timed out after、Pool stats active=满 waiting 增长"
+    },
+    "DB_TOO_MANY_CONNECTIONS": {
+      "label": "数据库连接数打满",
+      "desc": "数据库侧连接数达到 max_connections，拒绝新连接。",
+      "evidence": "ERROR 1040 Too many connections、max_connections reached"
+    },
+    "OOM_KILLED": {
+      "label": "内存溢出被杀死",
+      "desc": "进程堆内存耗尽，被容器/内核杀死或频繁 Full GC。",
+      "evidence": "OutOfMemoryError、Java heap space、GC overhead、OOMKilled exit_code=137"
+    },
+    "JOB_STUCK_NO_WORKER": {
+      "label": "任务卡住无可用 worker",
+      "desc": "调度器找不到在线 worker，任务在队列堆积不执行。",
+      "evidence": "no online worker、stays pending、missed heartbeat、running=0、backlog growing"
+    },
+    "DUPLICATE_CONSUME": {
+      "label": "消息重复消费",
+      "desc": "消息重投且消费端无幂等，导致重复扣费/重复执行。",
+      "evidence": "duplicate message delivered、redelivered、no idempotency key、same order charged"
+    },
+    "DISK_FULL": {
+      "label": "磁盘写满",
+      "desc": "磁盘或 inode 用满，写操作失败并触发驱逐。",
+      "evidence": "No space left on device (errno 28)、usage 100%、DiskPressure、logrotate 失败"
+    },
+    "AUTH_TOKEN_INVALID": {
+      "label": "鉴权失败",
+      "desc": "token 签名校验不通过、过期或密钥轮换后 JWKS 未刷新。",
+      "evidence": "invalid token signature、SignatureException、token expired、unknown kid、401 比例突增"
+    },
+    "UNKNOWN": {
+      "label": "无法判定",
+      "desc": "日志证据不足以归到上述任何一类，必须说明缺什么证据。",
+      "evidence": "无明确错误特征，或证据互相矛盾"
+    }
+  }
+}

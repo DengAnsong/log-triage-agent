@@ -1,0 +1,16 @@
+2026-12-01 08:28:11.004 INFO  [http-3] c.e.auth.TokenFilter - token verified userId=100238 exp=2026-12-01T20:00:00
+2026-12-01 08:28:44.118 INFO  [http-5] c.e.auth.TokenFilter - token verified userId=100411
+2026-12-01 08:31:02.331 WARN  [http-7] c.e.auth.TokenVerifier - invalid token signature, header=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9 kid=k1
+2026-12-01 08:31:02.402 WARN  [http-7] c.e.auth.TokenVerifier - token verification failed: SignatureException
+2026-12-01 08:31:02.410 INFO  [http-7] c.e.auth.AuthController - returning 401 to client 172.20.14.91
+2026-12-01 08:31:05.118 WARN  [http-9] c.e.auth.TokenVerifier - token expired, exp=2026-12-01T08:20:00 now=2026-12-01T08:31:05
+2026-12-01 08:31:05.201 INFO  [http-9] c.e.auth.AuthController - returning 401 to client 172.20.14.55
+2026-12-01 08:31:44.771 WARN  [http-2] c.e.auth.TokenVerifier - invalid token signature, kid=k1
+2026-12-01 08:32:11.004 WARN  [http-4] c.e.auth.TokenVerifier - clock skew detected, token iat is 420s in the future
+2026-12-01 08:32:30.118 ERROR [auth-monitor] c.e.auth.AnomalyDetector - 401 rate spike: 62% in 5min window (baseline 1.2%)
+2026-12-01 08:32:30.220 WARN  [auth-monitor] c.e.auth.AnomalyDetector - affected clients=412 distinct userIds=380
+2026-12-01 08:33:02.118 INFO  [ops] c.e.auth.KeyManager - rotating signing key kid=k2 (previous kid=k1 retired)
+2026-12-01 08:33:05.004 WARN  [http-6] c.e.auth.TokenVerifier - unknown kid=k2, refresh jwks cache
+2026-12-01 08:33:06.331 INFO  [http-6] c.e.auth.TokenVerifier - jwks refreshed, keys=2
+2026-12-01 08:35:44.118 INFO  [http-8] c.e.auth.TokenFilter - token verified userId=100903
+2026-12-01 08:40:02.552 INFO  [auth-monitor] c.e.auth.AnomalyDetector - 401 rate back to 1.4%, spike resolved after jwks refresh

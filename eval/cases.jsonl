@@ -1,0 +1,21 @@
+{"id": "C01", "difficulty": "easy", "symptom": "上午十点之后用户下单一直报 502，页面提示服务不可用", "expect_code": "GATEWAY_UPSTREAM_DOWN", "expect_evidence": ["Connection refused"]}
+{"id": "C02", "difficulty": "easy", "symptom": "所有写接口大面积失败，网关报连接被拒，读接口正常", "expect_code": "GATEWAY_UPSTREAM_DOWN", "expect_evidence": ["Connection refused", "no live upstreams"]}
+{"id": "C03", "difficulty": "medium", "symptom": "健康检查显示后端 DOWN，之后所有请求都打不进来", "expect_code": "GATEWAY_UPSTREAM_DOWN", "expect_evidence": ["upstream is DOWN", "Connection refused"]}
+{"id": "C04", "difficulty": "easy", "symptom": "下午下单偶发超时，报错说拿不到数据库连接", "expect_code": "CONN_POOL_EXHAUSTED", "expect_evidence": ["HikariPool", "Connection is not available"]}
+{"id": "C05", "difficulty": "medium", "symptom": "高峰期创建订单返回 500，连接池一直是满的还有大量请求在等", "expect_code": "CONN_POOL_EXHAUSTED", "expect_evidence": ["Pool stats", "waiting"]}
+{"id": "C06", "difficulty": "hard", "symptom": "14 点 20 分以后下单成功率下降，接口等 30 秒才报错", "expect_code": "CONN_POOL_EXHAUSTED", "expect_evidence": ["request timed out after 30000ms"]}
+{"id": "C07", "difficulty": "easy", "symptom": "用户反馈同一笔订单被扣了三次钱", "expect_code": "DUPLICATE_CONSUME", "expect_evidence": ["duplicate message", "same order charged"]}
+{"id": "C08", "difficulty": "medium", "symptom": "对账发现支付总额比订单总额多，怀疑同一条消息被处理了多次", "expect_code": "DUPLICATE_CONSUME", "expect_evidence": ["redelivered", "no idempotency key"]}
+{"id": "C09", "difficulty": "hard", "symptom": "支付服务偶尔对同一订单发起两次扣款，但日志里没看到异常堆栈", "expect_code": "DUPLICATE_CONSUME", "expect_evidence": ["duplicate message", "idempotency"]}
+{"id": "C10", "difficulty": "easy", "symptom": "提交的导出任务一直显示排队中，进度条不动", "expect_code": "JOB_STUCK_NO_WORKER", "expect_evidence": ["no online worker", "stays pending"]}
+{"id": "C11", "difficulty": "medium", "symptom": "任务队列堆积到两千多条，没有任务在跑", "expect_code": "JOB_STUCK_NO_WORKER", "expect_evidence": ["backlog growing", "running=0"]}
+{"id": "C12", "difficulty": "hard", "symptom": "上午十一点左右 worker 掉线，之后提交的任务全部没有执行", "expect_code": "JOB_STUCK_NO_WORKER", "expect_evidence": ["missed heartbeat", "no online worker"]}
+{"id": "C13", "difficulty": "easy", "symptom": "凌晨节点磁盘爆了，日志写不进去，服务被重启", "expect_code": "DISK_FULL", "expect_evidence": ["No space left on device"]}
+{"id": "C14", "difficulty": "medium", "symptom": "pod 因为磁盘压力被驱逐，日志轮转也失败了", "expect_code": "DISK_FULL", "expect_evidence": ["DiskPressure", "logrotate"]}
+{"id": "C15", "difficulty": "easy", "symptom": "导出大报表的时候服务自己重启了，pod 状态是 OOMKilled", "expect_code": "OOM_KILLED", "expect_evidence": ["OutOfMemoryError", "exit_code=137"]}
+{"id": "C16", "difficulty": "medium", "symptom": "导出接口一调用进程就挂，堆栈里是 Java heap space", "expect_code": "OOM_KILLED", "expect_evidence": ["Java heap space"]}
+{"id": "C17", "difficulty": "hard", "symptom": "服务没有明显报错但一直 Full GC，心跳发不出去然后掉了", "expect_code": "OOM_KILLED", "expect_evidence": ["GC overhead", "OutOfMemoryError"]}
+{"id": "C18", "difficulty": "easy", "symptom": "早上八点半开始用户集体被踢下线，大量 401", "expect_code": "AUTH_TOKEN_INVALID", "expect_evidence": ["invalid token signature", "401"]}
+{"id": "C19", "difficulty": "hard", "symptom": "登录之后 token 立刻失效，怀疑密钥换了但服务没跟上", "expect_code": "AUTH_TOKEN_INVALID", "expect_evidence": ["unknown kid", "jwks"]}
+{"id": "C20", "difficulty": "easy", "symptom": "晚上十点数据库拒绝连接，全站报错", "expect_code": "DB_TOO_MANY_CONNECTIONS", "expect_evidence": ["Too many connections"]}
+{"id": "C21", "difficulty": "hard", "symptom": "数据库日志出现 ERROR 1040，业务侧连着连着就断了", "expect_code": "DB_TOO_MANY_CONNECTIONS", "expect_evidence": ["ERROR 1040", "max_connections"]}

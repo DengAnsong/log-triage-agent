@@ -1,0 +1,15 @@
+2026-12-01 21:58:02.118 INFO  [db-proxy] c.e.db.ProxyServer - active connections=312 idle=88 qps=1420
+2026-12-01 22:02:31.004 INFO  [db-proxy] c.e.db.ProxyServer - active connections=498 idle=120 qps=1880
+2026-12-01 22:05:44.771 WARN  [db-proxy] c.e.db.BackendPool - backend mysql-master pool usage 92%, waiting=14
+2026-12-01 22:06:02.118 WARN  [db-proxy] c.e.db.BackendPool - backend mysql-master pool usage 100%, waiting=61
+2026-12-01 22:06:30.442 ERROR [db-proxy] c.e.db.BackendPool - too many connections, max_connections=800 reached on 10.0.5.14:3306
+2026-12-01 22:06:30.560 ERROR [db-proxy] c.e.db.Session - failed to acquire backend connection for client 172.20.14.88:51234, timeout=3000ms
+2026-12-01 22:06:41.118 ERROR [db-proxy] c.e.db.BackendPool - too many connections, max_connections=800 reached on 10.0.5.14:3306
+2026-12-01 22:06:52.004 WARN  [db-proxy] c.e.db.BackendPool - killing idle session age=9000s from 172.20.14.55:48812
+2026-12-01 22:07:02.331 ERROR [db-proxy] c.e.db.BackendPool - too many connections, max_connections=800 reached on 10.0.5.14:3306
+2026-12-01 22:07:14.902 ERROR [mysql] - ERROR 1040 (HY000): Too many connections
+2026-12-01 22:07:15.004 ERROR [db-proxy] c.e.db.Session - connection refused by backend after 3 retries
+2026-12-01 22:07:44.118 WARN  [db-proxy] c.e.db.Metrics - blocked_threads=214 client_wait_avg=842ms
+2026-12-01 22:08:31.552 INFO  [ops] c.e.db.Tuner - connection limit raised on backend to max_connections=1500 (manual)
+2026-12-01 22:08:40.118 INFO  [db-proxy] c.e.db.BackendPool - backend mysql-master pool usage 61%, waiting=0
+2026-12-01 22:09:02.004 INFO  [db-proxy] c.e.db.ProxyServer - active connections=402 idle=210 qps=1610

@@ -1,0 +1,92 @@
+[
+  {
+    "id": "KB-001",
+    "code": "GATEWAY_UPSTREAM_DOWN",
+    "title": "网关 502：后端进程整体不可用",
+    "symptoms": ["接口大面积 502", "页面打不开", "下单失败", "健康检查失败"],
+    "keywords": ["connect() failed", "Connection refused", "no live upstreams", "upstream is DOWN", "Application shutdown"],
+    "cause": "后端实例停止（发布下线、崩溃退出、端口被占导致未真正监听），网关无法连接 upstream。",
+    "fix": "确认后端进程是否存活与监听端口；检查是否停在了非预期端口（如 8080 被占后改用 8081）；修复后回归健康检查与就绪探针。",
+    "evidence_hint": "网关侧 connect() failed (111: Connection refused) + 后端 Application shutdown / Port 8080 was not available"
+  },
+  {
+    "id": "KB-002",
+    "code": "CODE_REGRESSION",
+    "title": "代码逻辑回归：结果与预期不符但无异常",
+    "symptoms": ["金额算错", "状态不对", "数据没更新", "新版本后行为变了"],
+    "keywords": ["null", "returned unexpected", "assert", "wrong value", "mismatch"],
+    "cause": "新版本逻辑变更引入缺陷，链路无异常抛出，只是结果错误。",
+    "fix": "定位变更点与影响面；补回归用例覆盖该分支；验证修复后同场景数据正确。",
+    "evidence_hint": "业务日志中出现与预期不符的返回值，且无异常堆栈"
+  },
+  {
+    "id": "KB-003",
+    "code": "CONN_POOL_EXHAUSTED",
+    "title": "应用侧连接池耗尽",
+    "symptoms": ["下单偶发失败", "接口超时", "请求排队", "高峰期报错"],
+    "keywords": ["HikariPool", "Connection is not available", "request timed out after", "Pool stats", "waiting="],
+    "cause": "慢查询或下游变慢导致连接占用时间过长，连接池容量不足，请求排队直至超时。",
+    "fix": "排查慢 SQL 与下游耗时；评估池大小与超时配置；必要时限流与加索引。",
+    "evidence_hint": "HikariPool Connection is not available + Pool stats active 满、waiting 增长"
+  },
+  {
+    "id": "KB-004",
+    "code": "DB_TOO_MANY_CONNECTIONS",
+    "title": "数据库连接数打满",
+    "symptoms": ["数据库拒绝连接", "全站报错", "连接被拒"],
+    "keywords": ["Too many connections", "max_connections", "ERROR 1040", "connection refused by backend"],
+    "cause": "连接数超过数据库上限（连接泄漏、突发流量、池配置过大）。",
+    "fix": "定位连接来源与泄漏点；临时提高 max_connections 并观察；长期做连接复用与限流。",
+    "evidence_hint": "ERROR 1040 (HY000): Too many connections 或 max_connections 达到上限"
+  },
+  {
+    "id": "KB-005",
+    "code": "OOM_KILLED",
+    "title": "进程内存溢出被杀",
+    "symptoms": ["服务自动重启", "任务中途消失", "worker 掉线"],
+    "keywords": ["OutOfMemoryError", "Java heap space", "GC overhead", "OOMKilled", "exit_code=137", "heap dump"],
+    "cause": "一次性把大结果集读进内存（如全量导出）或内存泄漏，超过堆上限后被内核/容器杀死。",
+    "fix": "改为流式/分页处理；调整堆上限；补充内存监控与 OOM 告警。",
+    "evidence_hint": "OutOfMemoryError: Java heap space / OOMKilled exit_code=137 / GC overhead limit exceeded"
+  },
+  {
+    "id": "KB-006",
+    "code": "JOB_STUCK_NO_WORKER",
+    "title": "任务卡住：没有可用 worker",
+    "symptoms": ["任务一直等待", "队列堆积", "进度不动"],
+    "keywords": ["no online worker", "stays pending", "registry size", "missed heartbeat", "backlog growing", "running=0"],
+    "cause": "worker 全部下线（心跳超时被标记 OFFLINE）或未注册，调度器无法派发，任务在队列中堆积。",
+    "fix": "恢复 worker 并确认心跳正常；核对注册中心与网络；对积压任务做补偿派发。",
+    "evidence_hint": "调度器 no online worker / pending 增长 running=0 + worker 侧心跳丢失或进程退出"
+  },
+  {
+    "id": "KB-007",
+    "code": "DUPLICATE_CONSUME",
+    "title": "消息重复消费导致重复扣费",
+    "symptoms": ["同一订单扣两次", "用户被多扣钱", "对账不平"],
+    "keywords": ["duplicate message", "redelivered", "idempotency", "same order charged", "amount mismatch"],
+    "cause": "消息重投后消费端未做幂等（缺少幂等键或去重表），同一业务被重复执行。",
+    "fix": "引入幂等键/唯一索引/去重表；对账并退款；压测重复投递场景。",
+    "evidence_hint": "duplicate message delivered + no idempotency key + same order charged N times"
+  },
+  {
+    "id": "KB-008",
+    "code": "DISK_FULL",
+    "title": "磁盘写满导致写入失败",
+    "symptoms": ["日志写不进去", "上传失败", "服务被驱逐"],
+    "keywords": ["No space left on device", "errno 28", "DiskPressure", "usage 100%", "logrotate"],
+    "cause": "日志或数据未轮转，磁盘写满，写操作全部失败并触发驱逐。",
+    "fix": "清理过期日志与临时文件；修复轮转策略与保留期；加磁盘水位告警。",
+    "evidence_hint": "No space left on device (errno 28) + usage 100%"
+  },
+  {
+    "id": "KB-009",
+    "code": "AUTH_TOKEN_INVALID",
+    "title": "鉴权失败：token 校验不通过",
+    "symptoms": ["大量 401", "用户被踢下线", "登录后立刻失效"],
+    "keywords": ["invalid token signature", "SignatureException", "token expired", "unknown kid", "401", "jwks"],
+    "cause": "签名密钥轮换后未刷新 JWKS 缓存、token 过期、或客户端与服务端时钟偏差。",
+    "fix": "确认密钥轮换与 JWKS 刷新；核对 exp/iat 与时钟同步；必要时延长宽限期。",
+    "evidence_hint": "401 比例突增 + invalid token signature / unknown kid / clock skew"
+  }
+]

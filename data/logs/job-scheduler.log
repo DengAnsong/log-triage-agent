@@ -1,0 +1,29 @@
+2026-12-01 10:55:02.114 INFO  [scheduler-main] c.e.job.TaskSubmitter - submit job id=JOB9001 type=export_report user=100238
+2026-12-01 10:55:02.201 INFO  [scheduler-main] c.e.job.TaskQueue - job JOB9001 enqueued, queue_size=1
+2026-12-01 10:55:02.340 INFO  [dispatch-1] c.e.job.Dispatcher - dispatching JOB9001 to worker=worker-a2 queue=default
+2026-12-01 10:55:03.002 INFO  [worker-a2] c.e.job.TaskRunner - JOB9001 finished cost=761ms
+2026-12-01 10:56:44.220 INFO  [scheduler-main] c.e.job.TaskSubmitter - submit job id=JOB9002 type=sync_stock user=100411
+2026-12-01 10:56:44.301 INFO  [dispatch-1] c.e.job.Dispatcher - dispatching JOB9002 to worker=worker-a2 queue=default
+2026-12-01 10:56:46.887 INFO  [worker-a2] c.e.job.TaskRunner - JOB9002 finished cost=2586ms
+2026-12-01 11:00:11.018 INFO  [scheduler-main] c.e.job.TaskSubmitter - submit job id=JOB9003 type=export_report user=100903
+2026-12-01 11:00:11.102 INFO  [dispatch-1] c.e.job.Dispatcher - dispatching JOB9003 to worker=worker-a2 queue=default
+2026-12-01 11:00:14.552 INFO  [worker-a2] c.e.job.TaskRunner - JOB9003 finished cost=3450ms
+2026-12-01 11:00:44.900 WARN  [heartbeat-monitor] c.e.job.WorkerRegistry - worker=worker-a2 missed heartbeat 1/3, last_seen=2026-12-01 11:00:14
+2026-12-01 11:01:14.998 WARN  [heartbeat-monitor] c.e.job.WorkerRegistry - worker=worker-a2 missed heartbeat 2/3, last_seen=2026-12-01 11:00:14
+2026-12-01 11:01:45.103 WARN  [heartbeat-monitor] c.e.job.WorkerRegistry - worker=worker-a2 missed heartbeat 3/3, marking OFFLINE
+2026-12-01 11:01:45.110 INFO  [heartbeat-monitor] c.e.job.WorkerRegistry - registry size now 0, no online worker for queue=default
+2026-12-01 11:01:52.330 INFO  [scheduler-main] c.e.job.TaskSubmitter - submit job id=JOB9004 type=sync_stock user=100238
+2026-12-01 11:01:52.340 INFO  [scheduler-main] c.e.job.TaskQueue - job JOB9004 enqueued, queue_size=1
+2026-12-01 11:01:52.401 WARN  [dispatch-1] c.e.job.Dispatcher - no online worker for queue=default, job JOB9004 stays pending
+2026-12-01 11:05:30.220 INFO  [scheduler-main] c.e.job.TaskSubmitter - submit job id=JOB9005 type=export_report user=100411
+2026-12-01 11:05:30.301 WARN  [dispatch-1] c.e.job.Dispatcher - no online worker for queue=default, job JOB9005 stays pending
+2026-12-01 11:12:03.774 WARN  [dispatch-1] c.e.job.Dispatcher - dispatch cycle finished, dispatched=0 pending=47 running=0
+2026-12-01 11:20:41.006 WARN  [dispatch-1] c.e.job.Dispatcher - dispatch cycle finished, dispatched=0 pending=1320 running=0
+2026-12-01 11:31:44.118 ERROR [dispatch-1] c.e.job.Dispatcher - oldest pending job JOB9004 has been waiting 1791s, queue backlog growing
+2026-12-01 11:40:02.552 INFO  [scheduler-main] c.e.job.TaskSubmitter - submit job id=JOB9120 type=export_report user=100903
+2026-12-01 11:40:02.601 WARN  [dispatch-1] c.e.job.Dispatcher - no online worker for queue=default, job JOB9120 stays pending
+2026-12-01 11:58:20.331 WARN  [dispatch-1] c.e.job.Dispatcher - dispatch cycle finished, dispatched=0 pending=2104 running=0
+2026-12-01 12:14:55.900 INFO  [heartbeat-monitor] c.e.job.WorkerRegistry - worker=worker-a2 heartbeat received, registry size=1
+2026-12-01 12:14:55.905 INFO  [heartbeat-monitor] c.e.job.WorkerRegistry - worker=worker-a2 marked ONLINE, resuming dispatch
+2026-12-01 12:14:56.220 INFO  [dispatch-1] c.e.job.Dispatcher - dispatch cycle finished, dispatched=64 pending=2040 running=64
+2026-12-01 12:30:04.118 INFO  [dispatch-1] c.e.job.Dispatcher - dispatch cycle finished, dispatched=2104 pending=0 running=0
